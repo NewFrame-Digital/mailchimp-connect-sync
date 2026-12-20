@@ -63,6 +63,21 @@ export async function upsertContact(token, locationId, contact) {
   })
 }
 
+export async function findContactByEmail(token, locationId, email) {
+  const q = new URLSearchParams({ locationId, email })
+  const data = await ghlRequest(token, 'GET', `/contacts/search/duplicate?${q}`)
+  return data?.contact || null
+}
+
+// Mark a contact as unsubscribed from email in GHL (email DND on). Used when
+// the patient unsubscribed in Mailchimp, so GHL stops emailing them too.
+// Only the Email channel is touched; texts and calls are left as they are.
+export async function setEmailDnd(token, contactId, message) {
+  return ghlRequest(token, 'PUT', `/contacts/${contactId}`, {
+    dndSettings: { Email: { status: 'active', message, code: 'source-unsubscribe' } },
+  })
+}
+
 // Is this contact opted out of email?
 //
 // Top-level `dnd` means "do not disturb on every channel" and is false for a

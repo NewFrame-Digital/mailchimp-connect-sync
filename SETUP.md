@@ -127,7 +127,7 @@ The first run is the big one, since it catches up everything currently in your a
 
 **What doesn't:** anyone unsubscribed in Mailchimp is never added to Connect. Deliberate, so nobody who opted out gets pulled back in.
 
-**Unsubscribes:** if someone unsubscribes in Connect, the next run marks them unsubscribed in Mailchimp too, and Mailchimp passes that back to Jane. This only ever travels one direction. Nothing here can re-subscribe anyone.
+**Unsubscribes, both ways:** if someone unsubscribes in Connect, the next run marks them unsubscribed in Mailchimp too, and Mailchimp passes that back to Jane. If someone unsubscribes in Mailchimp or Jane, the next run switches off email for them in Connect. Both directions only ever unsubscribe. Nothing here can re-subscribe anyone.
 
 ## How often it runs
 

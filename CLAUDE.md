@@ -32,7 +32,7 @@ The one thing that is theirs to change is the schedule in `vercel.json`, and onl
 
 Jane writes patient data into Mailchimp. This reads what Jane wrote and copies it onto the matching contact in GoHighLevel: last visit date, number of visits, member since. It runs daily.
 
-It also pushes opt-outs the other way. If someone unsubscribes in GoHighLevel, the next run marks them unsubscribed in Mailchimp, and Mailchimp passes that back to Jane. That direction only ever unsubscribes. Nothing here can re-subscribe anyone.
+Opt-outs travel both ways. If someone unsubscribes in GoHighLevel, the next run marks them unsubscribed in Mailchimp, and Mailchimp passes that back to Jane. If someone unsubscribes in Mailchimp (or in Jane, which tells Mailchimp), the next run switches off email for them in GoHighLevel. Both directions only ever unsubscribe. Nothing here can re-subscribe anyone.
 
 Member-facing note: GoHighLevel is called **Connect** when talking to them. The variable names say GHL because that is the underlying platform, and it is worth saying so once, because they will go looking in their Connect settings for something labelled GoHighLevel and not find it.
 

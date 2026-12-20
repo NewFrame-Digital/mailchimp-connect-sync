@@ -12,7 +12,7 @@
     "audiences": "node src/cli.js audiences config.json",
     "dry": "node src/cli.js sync config.json --dry",
     "sync": "node src/cli.js sync config.json",
-    "test": "node test/map.test.js && node test/optout.test.js"
+    "test": "node test/map.test.js && node test/optout.test.js && node test/unsubscribes.test.js"
   },
   "engines": {
     "node": ">=18"

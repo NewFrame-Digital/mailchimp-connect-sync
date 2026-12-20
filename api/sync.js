@@ -85,12 +85,13 @@ export default async function handler(req, res) {
     const reverse = await reverseSyncClinic(clinic, { dryRun: false, log })
     const forward = await syncClinic(clinic, { dryRun: false, since, log })
 
-    const failures = [...reverse.failures, ...forward.failures]
+    const failures = [...reverse.failures, ...forward.failures, ...(forward.optedOut?.failures || [])]
     return res.status(failures.length ? 500 : 200).json({
       ok: failures.length === 0,
       since,
       unsubscribedInMailchimp: reverse.unsubscribed,
       writtenToGhl: forward.written,
+      markedDoNotEmailInGhl: forward.optedOut?.updated || 0,
       examined: forward.examined,
       failures,
       log: lines,
